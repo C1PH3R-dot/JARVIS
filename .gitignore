@@ -1,0 +1,6 @@
+.env
+venv/
+__pycache__/
+*.pyc
+config/api_keys.json
+.DS_Store
