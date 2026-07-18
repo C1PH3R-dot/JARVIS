@@ -53,6 +53,31 @@ HEADERS = {
 
 _YT_VIDEO_FILTER = "EgIQAQ%3D%3D"
 
+
+def _is_generic_music_request(query: str) -> bool:
+    tokens = re.findall(r"[a-z0-9]+", (query or "").lower())
+    if not tokens:
+        return True
+
+    filler = {
+        "a",
+        "an",
+        "and",
+        "from",
+        "in",
+        "music",
+        "on",
+        "play",
+        "song",
+        "songs",
+        "the",
+        "to",
+        "video",
+        "youtube",
+    }
+    meaningful = [token for token in tokens if token not in filler]
+    return len(meaningful) == 0
+
 def _open_url(url: str) -> None:
     try:
         if is_mac():
@@ -266,8 +291,12 @@ def _scrape_trending(region: str = "TR", max_results: int = 8) -> list[dict]:
 
 def _handle_play(parameters: dict, player) -> str:
     query = parameters.get("query", "").strip()
-    if not query:
-        return "Please tell me what you'd like to watch, sir."
+
+    if _is_generic_music_request(query):
+        if player:
+            player.write_log("[YouTube] Opening YouTube Music home")
+        _open_url("https://music.youtube.com/")
+        return "Opened YouTube Music for browsing, sir."
 
     if player:
         player.write_log(f"[YouTube] Searching: {query}")
