@@ -57,26 +57,10 @@ python main.py
 
 | Requirement | Details |
 |---|---|
-| **OS** | Windows 10/11, macOS, or Linux |
+| **OS** | Ubuntu 24.04 LTS |
 | **Python** | 3.11 or 3.12 |
 | **Microphone** | Required for voice interaction |
 | **API Keys** | Free Gemini API key + Free OpenRouter API key |
 
 ---
 
-## ⚠️ License
-
-Personal and non-commercial use only.
-Licensed under **[Creative Commons BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)**.
-
----
-
-## 👤 Connect with the Creator
-
-Engineered by a developer building a real-world JARVIS-style assistant.
-⭐ **Star the repository to support the journey to JARVIS.**
-
-| Platform | Link |
-|---|---|
-| YouTube | [@JBrothersAI](https://www.youtube.com/@JBrothersAI) |
-| Instagram | [@jbrothersai](https://www.instagram.com/jbrothersai) |
